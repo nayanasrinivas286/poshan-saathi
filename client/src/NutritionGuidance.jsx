@@ -55,10 +55,6 @@ export default function NutritionGuidance({ children = [], role, lang = 'en', se
  const [notes, setNotes] = useState('');
  const [saving, setSaving] = useState(false);
  const child = useMemo(() => children.find(item => item._id === childId) || null, [children, childId]);
- useEffect(() => {
-  if (selectedChild?._id) setChildId(selectedChild._id);
-  else if (!children.some(item => item._id === childId)) setChildId(children[0]?._id || '');
- }, [selectedChild?._id, children, childId]);
  const latest = [...(child?.measurements || [])].sort((a,b) => new Date(b.date)-new Date(a.date))[0];
  const history = [...(child?.nutritionGuidance || [])].sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt));
  const saved = history[0];
