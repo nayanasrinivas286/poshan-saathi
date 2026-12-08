@@ -1,6 +1,6 @@
 # Poshan Saathi — Anganwadi Nutrition & Wellness Portal
 
-A responsive full-stack portal for Anganwadi administrators, workers and parents/caregivers. The application supports English, Kannada and Hindi, role-based access, child profiles, growth measurement history, nutrition recipes and awareness resources.
+A responsive full-stack portal for Anganwadi administrators, workers and parents/caregivers. The application supports English, Kannada and Hindi, role-based access, child profiles, growth measurement history, nutrition guidance, recipes and awareness resources.
 
 ## Technology
 - Frontend: React 18, Vite, CSS, Lucide icons
@@ -37,11 +37,16 @@ The API uses these accounts when MongoDB is not connected. Demo data resets when
 The demo parent is linked to the sample Aarav profile. The demo worker is assigned to centre `AWC-001`.
 
 ## Roles and access
-- **Admin:** dashboard, all child records, growth records, user management; can create admin, worker and parent accounts and activate/deactivate accounts.
-- **Anganwadi worker:** dashboard and child/growth records for their assigned centre; can add child profiles and measurements.
-- **Parent/caregiver:** read-only access to child profiles linked to their account email; can view recipes and awareness resources.
+- **Admin:** dashboard, all child records, growth records, nutrition guidance, user management; can create admin, worker and parent accounts and activate/deactivate accounts.
+- **Anganwadi worker:** dashboard and child/growth/nutrition records for their assigned centre; can add child profiles, measurements and nutrition guidance.
+- **Parent/caregiver:** read-only access to child profiles and nutrition guidance linked to their account email; can view recipes and awareness resources.
 
 To link a parent to a child, an admin or worker enters that parent's account email in the child profile form. Workers are automatically assigned to the centre code on their account.
+
+## Nutrition guidance
+The Nutrition Guidance page is available to all roles and can also be opened from a child's growth-record profile. Admins and workers select a concern after reviewing the child's measurements against the applicable official growth chart. The portal then displays age-aware food ideas, feeding habits and follow-up guidance. Parents can view the latest guidance saved for their linked child but cannot create or edit it.
+
+This is an educational counselling aid, not an automated diagnosis or a replacement for clinical assessment. Low height or combined low weight and low height should be reviewed by a qualified health professional. Food suggestions must be adapted to age, texture, allergies, family practices and local health-worker advice. For infants below six months, the guidance emphasizes exclusive breastfeeding and does not recommend starting solids. The application does not prescribe supplements, medicines or therapeutic diets.
 
 ## Language
 Use the language selector in the header or sign-in screen to switch between English, ಕನ್ನಡ and हिन्दी. The interface remembers the selected language in the browser.
@@ -65,8 +70,9 @@ Deploy the `client/dist` folder as a static site and the Express API separately,
 - `POST /api/children` (admin/worker)
 - `GET /api/children/:id` (authenticated, role-scoped)
 - `POST /api/children/:id/measurements` (admin/worker)
+- `POST /api/children/:id/nutrition-guidance` (admin/worker; visible children only)
 - `GET /api/recipes`
 - `GET /api/awareness`
 
 ## Important deployment and health note
-This is an educational awareness and record-keeping tool, not a medical device. It does not diagnose malnutrition or replace official registers, current WHO/Indian growth standards, RBSK services or a clinician's assessment. Have qualified local health staff validate educational content and referral workflows before real-world use. Do not deploy demo credentials or demo JWT secrets publicly. Complete a privacy/security review, obtain guardian consent, restrict access, enable HTTPS, and define retention and incident-response policies before entering identifiable child data.
+This is an educational awareness and record-keeping tool, not a medical device. It does not diagnose malnutrition or replace official growth standards, RBSK services or a clinician's assessment. Have qualified local health staff validate educational content and referral workflows before real-world use. Do not deploy demo credentials or demo JWT secrets publicly. Complete a privacy/security review, obtain guardian consent, restrict access, enable HTTPS, and define retention and incident-response policies before entering identifiable child data.
