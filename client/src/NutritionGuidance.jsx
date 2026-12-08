@@ -64,6 +64,7 @@ export default function NutritionGuidance({ children = [], role, lang = 'en', se
  const saved = history[0];
  const activeConcern = role === 'parent' ? saved?.concern : concern;
  const content = activeConcern ? advice[locale][activeConcern] : null;
+ const underSix = Number(child?.ageMonths) < 6;
  const concernName = options[locale].find(item => item[0] === activeConcern)?.[1] || '';
 
  async function save(event) {
@@ -117,10 +118,12 @@ export default function NutritionGuidance({ children = [], role, lang = 'en', se
     </> : <div className="parent-guidance-note"><Info size={18}/><span>{t.parent}</span></div>}
     {content ? <div className="nutrition-recommendation">
      <div className="nutrition-recommendation-head"><span className="nutrition-status-tag">{concernName}</span>{role === 'parent' && saved?.createdAt && <small>{t.recorded}: {new Date(saved.createdAt).toLocaleDateString()}</small>}</div>
-     <h3>{t.foods}</h3><ul>{content.foods.map(item => <li key={item}><CheckCircle2 size={16}/><span>{item}</span></li>)}</ul>
-     <h3>{t.habits}</h3><ul>{content.habits.map(item => <li key={item}><CheckCircle2 size={16}/><span>{item}</span></li>)}</ul>
-     <h3>{t.follow}</h3><ul>{content.follow.map(item => <li key={item}><Info size={16}/><span>{item}</span></li>)}</ul>
-     <div className="nutrition-age-note"><b>{t.age}: {child?.ageMonths ?? '—'} {t.months}</b><p>{child ? ageText(Number(child.ageMonths), t) : ''}</p></div>
+     {underSix ? <div className="nutrition-age-note"><b>{t.age}: {child?.ageMonths ?? '—'} {t.months}</b><p>{ageText(Number(child.ageMonths), t)}</p></div> : <>
+      <h3>{t.foods}</h3><ul>{content.foods.map(item => <li key={item}><CheckCircle2 size={16}/><span>{item}</span></li>)}</ul>
+      <h3>{t.habits}</h3><ul>{content.habits.map(item => <li key={item}><CheckCircle2 size={16}/><span>{item}</span></li>)}</ul>
+      <h3>{t.follow}</h3><ul>{content.follow.map(item => <li key={item}><Info size={16}/><span>{item}</span></li>)}</ul>
+      <div className="nutrition-age-note"><b>{t.age}: {child?.ageMonths ?? '—'} {t.months}</b><p>{ageText(Number(child.ageMonths), t)}</p></div>
+     </>}
      <div className="notice nutrition-safety"><Info size={16}/><span>{t.safety}</span></div>
      <p className="nutrition-disclaimer">{t.disclaimer}</p>
     </div> : <div className="nutrition-empty-inline"><p>{role === 'parent' ? t.noGuidance : t.select}</p></div>}
